@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="oscar.css">
+    <title>flabeja</title>
+</head>
+    <p>Gran ofertón hoy hasta el 4 de noviembre, ¡más de 60% de descuento!</p>
+    <h1 class="fernan">Llevate 3 de nuestros más caros productos y tenés 90% de descuento</h1>
+
+    <div class="contenedor">
+    <p>Tiempo restante para la oferta:</p>
+    </div>
+    <div id="countdown"></div>
+    </div>
+  
+
+    <form id="newsletter-form">
+        <input type="email" placeholder="Tu email" required>
+        <button type="submit">Suscribirse</button>
+    </form>
+    <p div class="juan">
+    <div class="faq">
+        <div class="fuck-boi">
+        Cuál es el horario de atención?. 
+        De lunes a viernes, de 9 a 18 hs.
+        </div>
+    </div>
+    <br>
+    <div class="fravega">
+    <img src="https://assets.hotsale.com.ar/uploads/brands/16903/orig-1745208547-.jpg" alt="tobirama" width="690">
+<body>
+
+    <script>
+        const countdownElement = document.getElementById('countdown');
+
+        function startCountdown(endDate) {
+            const interval = setInterval(() => {
+                const now = new Date().getTime();
+                const distance = endDate - now;
+
+                const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+                countdownElement.innerHTML = `${days}d ${hours}h ${minutes}m ${seconds}s`;
+
+                if (distance < 0) {
+                    clearInterval(interval);
+                    countdownElement.innerHTML = "¡La oferta ha comenzado!";
+                }
+            }, 1000);
+        }
+
+        const endDate = new Date("2026-11-04T00:00:00").getTime(); // Ajustado al 4 de noviembre
+        startCountdown(endDate);
+
+        document.getElementById('newsletter-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert("¡Gracias por suscribirte!");
+        });
+
+        const faqQuestions = document.querySelectorAll('.faq-question');
+        faqQuestions.forEach(question => {
+            question.addEventListener('click', () => {
+                const answer = question.nextElementSibling;
+                answer.style.display = answer.style.display === 'block' ? 'none' : 'block';
+            });
+        });
+    </script>
+
+</body>
+</html>
